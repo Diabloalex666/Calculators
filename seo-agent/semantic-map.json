@@ -1,6 +1,6 @@
 {
   "site": "https://finraz.ru",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "note": "Частотности — гипотеза до выгрузки Wordstat/консолей. Не использовать как факт в статьях.",
   "clusters": [
     {
@@ -13,11 +13,12 @@
         "vol": 520
       },
       "demand": {
-        "score": 1.0,
+        "score": 5200.0,
         "sources": [
-          "yandex-suggest"
+          "wordstat-json",
+          "wordstat-api"
         ],
-        "updated": "2026-12-03"
+        "updated": "2026-12-04"
       }
     },
     {
@@ -30,11 +31,11 @@
         "vol": 13
       },
       "demand": {
-        "score": 4.0,
+        "score": 130.0,
         "sources": [
-          "yandex-suggest"
+          "wordstat-api"
         ],
-        "updated": "2026-12-03"
+        "updated": "2026-12-04"
       }
     },
     {
@@ -47,11 +48,11 @@
         "vol": 26
       },
       "demand": {
-        "score": 10.0,
+        "score": 260.0,
         "sources": [
-          "yandex-suggest"
+          "wordstat-api"
         ],
-        "updated": "2026-12-03"
+        "updated": "2026-12-04"
       }
     },
     {
@@ -64,11 +65,11 @@
         "vol": 6
       },
       "demand": {
-        "score": 8.0,
+        "score": 60.0,
         "sources": [
-          "yandex-suggest"
+          "wordstat-api"
         ],
-        "updated": "2026-12-03"
+        "updated": "2026-12-04"
       }
     },
     {
@@ -81,12 +82,11 @@
         "vol": 1
       },
       "demand": {
-        "score": 11.0,
+        "score": 10.0,
         "sources": [
-          "wordstat-api",
-          "seed"
+          "wordstat-api"
         ],
-        "updated": "2026-12-03"
+        "updated": "2026-12-04"
       }
     },
     {
@@ -99,12 +99,11 @@
         "vol": 4
       },
       "demand": {
-        "score": 41.0,
+        "score": 40.0,
         "sources": [
-          "wordstat-api",
-          "seed"
+          "wordstat-api"
         ],
-        "updated": "2026-12-03"
+        "updated": "2026-12-04"
       }
     },
     {
@@ -117,11 +116,11 @@
         "vol": 119
       },
       "demand": {
-        "score": 1.0,
+        "score": 1190.0,
         "sources": [
-          "yandex-suggest"
+          "wordstat-api"
         ],
-        "updated": "2026-12-03"
+        "updated": "2026-12-04"
       }
     },
     {
@@ -134,11 +133,12 @@
         "vol": 629
       },
       "demand": {
-        "score": 6.0,
+        "score": 6290.0,
         "sources": [
-          "yandex-suggest"
+          "wordstat-json",
+          "wordstat-api"
         ],
-        "updated": "2026-12-03"
+        "updated": "2026-12-04"
       }
     },
     {
@@ -151,11 +151,11 @@
         "vol": 39192
       },
       "demand": {
-        "score": 1.0,
+        "score": 391920.0,
         "sources": [
-          "yandex-suggest"
+          "wordstat-api"
         ],
-        "updated": "2026-12-03"
+        "updated": "2026-12-04"
       }
     },
     {
@@ -168,11 +168,11 @@
         "vol": 11047
       },
       "demand": {
-        "score": 1.0,
+        "score": 110470.0,
         "sources": [
-          "yandex-suggest"
+          "wordstat-api"
         ],
-        "updated": "2026-12-03"
+        "updated": "2026-12-04"
       }
     },
     {
@@ -185,11 +185,11 @@
         "vol": 74
       },
       "demand": {
-        "score": 8.0,
+        "score": 740.0,
         "sources": [
-          "yandex-suggest"
+          "wordstat-api"
         ],
-        "updated": "2026-12-03"
+        "updated": "2026-12-04"
       }
     },
     {
@@ -236,11 +236,11 @@
         "vol": 14648
       },
       "demand": {
-        "score": 1.0,
+        "score": 146480.0,
         "sources": [
-          "yandex-suggest"
+          "wordstat-json"
         ],
-        "updated": "2026-12-03"
+        "updated": "2026-12-04"
       }
     },
     {
@@ -339,11 +339,12 @@
         "vol": 290641
       },
       "demand": {
-        "score": 1.0,
+        "score": 2906410.0,
         "sources": [
-          "yandex-suggest"
+          "wordstat-json",
+          "wordstat-api"
         ],
-        "updated": "2026-12-03"
+        "updated": "2026-12-04"
       }
     },
     {
@@ -475,11 +476,12 @@
         "vol": 40273
       },
       "demand": {
-        "score": 1.0,
+        "score": 402730.0,
         "sources": [
-          "yandex-suggest"
+          "wordstat-json",
+          "wordstat-api"
         ],
-        "updated": "2026-12-03"
+        "updated": "2026-12-04"
       }
     },
     {
@@ -543,11 +545,11 @@
         "vol": 49
       },
       "demand": {
-        "score": 1.0,
+        "score": 490.0,
         "sources": [
-          "yandex-suggest"
+          "wordstat-json"
         ],
-        "updated": "2026-12-03"
+        "updated": "2026-12-04"
       }
     },
     {
@@ -560,11 +562,12 @@
         "vol": 93
       },
       "demand": {
-        "score": 1.0,
+        "score": 930.0,
         "sources": [
-          "yandex-suggest"
+          "wordstat-json",
+          "wordstat-api"
         ],
-        "updated": "2026-12-03"
+        "updated": "2026-12-04"
       }
     },
     {
@@ -581,7 +584,7 @@
         "sources": [
           "wordstat-json"
         ],
-        "updated": "2026-12-03"
+        "updated": "2026-12-04"
       }
     },
     {
@@ -1104,11 +1107,11 @@
         "vol": 10369
       },
       "demand": {
-        "score": 1.0,
+        "score": 103690.0,
         "sources": [
-          "yandex-suggest"
+          "wordstat-api"
         ],
-        "updated": "2026-12-03"
+        "updated": "2026-12-04"
       }
     },
     {
@@ -1121,11 +1124,11 @@
         "vol": 1095
       },
       "demand": {
-        "score": 2.0,
+        "score": 10950.0,
         "sources": [
-          "yandex-suggest"
+          "wordstat-api"
         ],
-        "updated": "2026-12-03"
+        "updated": "2026-12-04"
       }
     }
   ]
