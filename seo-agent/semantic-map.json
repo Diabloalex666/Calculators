@@ -10,13 +10,12 @@
       "intent": "tool",
       "main": {
         "q": "калькулятор зарплаты на руки",
-        "vol": 520
+        "vol": 561
       },
       "demand": {
-        "score": 5200.0,
+        "score": 1.0,
         "sources": [
-          "wordstat-json",
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-07"
       }
@@ -28,12 +27,12 @@
       "intent": "tool",
       "main": {
         "q": "калькулятор зарплаты за период",
-        "vol": 13
+        "vol": 16
       },
       "demand": {
-        "score": 130.0,
+        "score": 4.0,
         "sources": [
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-07"
       }
@@ -48,9 +47,9 @@
         "vol": 26
       },
       "demand": {
-        "score": 260.0,
+        "score": 10.0,
         "sources": [
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-07"
       }
@@ -62,12 +61,12 @@
       "intent": "info",
       "main": {
         "q": "80000 на руки сколько до ндфл",
-        "vol": 6
+        "vol": 8
       },
       "demand": {
-        "score": 60.0,
+        "score": 8.0,
         "sources": [
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-07"
       }
@@ -82,9 +81,10 @@
         "vol": 1
       },
       "demand": {
-        "score": 10.0,
+        "score": 11.0,
         "sources": [
-          "wordstat-api"
+          "wordstat-api",
+          "seed"
         ],
         "updated": "2026-12-07"
       }
@@ -96,12 +96,13 @@
       "intent": "info",
       "main": {
         "q": "зарплата 200000 ндфл 15",
-        "vol": 4
+        "vol": 5
       },
       "demand": {
-        "score": 40.0,
+        "score": 51.0,
         "sources": [
-          "wordstat-api"
+          "wordstat-api",
+          "seed"
         ],
         "updated": "2026-12-07"
       }
@@ -113,12 +114,12 @@
       "intent": "info",
       "main": {
         "q": "когда ндфл 15 процентов 2026",
-        "vol": 119
+        "vol": 126
       },
       "demand": {
-        "score": 1190.0,
+        "score": 1.0,
         "sources": [
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-07"
       }
@@ -130,13 +131,12 @@
       "intent": "info",
       "main": {
         "q": "вычет на детей ндфл сколько",
-        "vol": 629
+        "vol": 647
       },
       "demand": {
-        "score": 6290.0,
+        "score": 6.0,
         "sources": [
-          "wordstat-json",
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-07"
       }
@@ -148,12 +148,12 @@
       "intent": "tool",
       "main": {
         "q": "калькулятор отпускных онлайн",
-        "vol": 39192
+        "vol": 40937
       },
       "demand": {
-        "score": 391920.0,
+        "score": 1.0,
         "sources": [
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-07"
       }
@@ -165,12 +165,12 @@
       "intent": "info",
       "main": {
         "q": "отпускные за 14 дней",
-        "vol": 11047
+        "vol": 13794
       },
       "demand": {
-        "score": 110470.0,
+        "score": 1.0,
         "sources": [
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-07"
       }
@@ -182,12 +182,12 @@
       "intent": "info",
       "main": {
         "q": "отпускные при зарплате 50000",
-        "vol": 74
+        "vol": 83
       },
       "demand": {
-        "score": 740.0,
+        "score": 8.0,
         "sources": [
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-07"
       }
@@ -206,7 +206,7 @@
         "sources": [
           "seed"
         ],
-        "updated": "2026-12-04"
+        "updated": "2026-12-07"
       }
     },
     {
@@ -223,7 +223,7 @@
         "sources": [
           "seed"
         ],
-        "updated": "2026-12-04"
+        "updated": "2026-12-07"
       }
     },
     {
@@ -236,9 +236,9 @@
         "vol": 14648
       },
       "demand": {
-        "score": 146480.0,
+        "score": 1.0,
         "sources": [
-          "wordstat-json"
+          "yandex-suggest"
         ],
         "updated": "2026-12-07"
       }
@@ -257,7 +257,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-04"
+        "updated": "2026-12-07"
       }
     },
     {
@@ -274,7 +274,7 @@
         "sources": [
           "seed"
         ],
-        "updated": "2026-12-04"
+        "updated": "2026-12-07"
       }
     },
     {
@@ -292,7 +292,7 @@
           "seed",
           "yandex-suggest"
         ],
-        "updated": "2026-12-04"
+        "updated": "2026-12-07"
       }
     },
     {
@@ -309,7 +309,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-04"
+        "updated": "2026-12-07"
       }
     },
     {
@@ -326,7 +326,7 @@
         "sources": [
           "seed"
         ],
-        "updated": "2026-12-04"
+        "updated": "2026-12-07"
       }
     },
     {
@@ -336,13 +336,12 @@
       "intent": "tool",
       "main": {
         "q": "ипотечный калькулятор",
-        "vol": 290641
+        "vol": 293630
       },
       "demand": {
-        "score": 2906410.0,
+        "score": 1.0,
         "sources": [
-          "wordstat-json",
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-07"
       }
@@ -361,7 +360,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-04"
+        "updated": "2026-12-07"
       }
     },
     {
@@ -378,7 +377,7 @@
         "sources": [
           "seed"
         ],
-        "updated": "2026-12-04"
+        "updated": "2026-12-07"
       }
     },
     {
@@ -395,7 +394,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-04"
+        "updated": "2026-12-07"
       }
     },
     {
@@ -412,7 +411,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-04"
+        "updated": "2026-12-07"
       }
     },
     {
@@ -429,7 +428,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-04"
+        "updated": "2026-12-07"
       }
     },
     {
@@ -446,7 +445,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-04"
+        "updated": "2026-12-07"
       }
     },
     {
@@ -463,7 +462,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-04"
+        "updated": "2026-12-07"
       }
     },
     {
@@ -473,13 +472,12 @@
       "intent": "tool",
       "main": {
         "q": "калькулятор сложного процента",
-        "vol": 40273
+        "vol": 40455
       },
       "demand": {
-        "score": 402730.0,
+        "score": 1.0,
         "sources": [
-          "wordstat-json",
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-07"
       }
@@ -498,7 +496,7 @@
         "sources": [
           "seed"
         ],
-        "updated": "2026-12-04"
+        "updated": "2026-12-07"
       }
     },
     {
@@ -515,7 +513,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-04"
+        "updated": "2026-12-07"
       }
     },
     {
@@ -545,9 +543,9 @@
         "vol": 49
       },
       "demand": {
-        "score": 490.0,
+        "score": 1.0,
         "sources": [
-          "wordstat-json"
+          "yandex-suggest"
         ],
         "updated": "2026-12-07"
       }
@@ -559,13 +557,12 @@
       "intent": "info",
       "main": {
         "q": "как посчитать аванс от оклада",
-        "vol": 93
+        "vol": 101
       },
       "demand": {
-        "score": 930.0,
+        "score": 1.0,
         "sources": [
-          "wordstat-json",
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-07"
       }
@@ -601,7 +598,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-04"
+        "updated": "2026-12-07"
       }
     },
     {
@@ -618,7 +615,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-04"
+        "updated": "2026-12-07"
       }
     },
     {
@@ -635,7 +632,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-04"
+        "updated": "2026-12-07"
       }
     },
     {
@@ -1094,7 +1091,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-04"
+        "updated": "2026-12-07"
       }
     },
     {
@@ -1104,12 +1101,12 @@
       "intent": "tool",
       "main": {
         "q": "калькулятор налогового вычета",
-        "vol": 10369
+        "vol": 10766
       },
       "demand": {
-        "score": 103690.0,
+        "score": 1.0,
         "sources": [
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-07"
       }
@@ -1121,12 +1118,12 @@
       "intent": "tool",
       "main": {
         "q": "калькулятор налоговой нагрузки",
-        "vol": 1095
+        "vol": 1169
       },
       "demand": {
-        "score": 10950.0,
+        "score": 2.0,
         "sources": [
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-07"
       }

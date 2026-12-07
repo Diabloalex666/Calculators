@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-07",
   "connected": true,
   "source": "webmaster-api",
   "queries": [],
   "error": null,
   "user_id": 1035357254,
   "host_id": "https:finraz.ru:443",
-  "date_from": "2026-11-25",
-  "date_to": "2026-12-01",
+  "date_from": "2026-11-29",
+  "date_to": "2026-12-05",
   "count": 0
 }
