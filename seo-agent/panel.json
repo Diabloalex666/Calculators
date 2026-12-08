@@ -3,8 +3,7 @@
   "verdict": "yellow",
   "verdictText": "Жёлтый.",
   "reasons": [
-    "в очереди 9 planned",
-    "не все контуры подключены: YANDEX_WEBMASTER_TOKEN (или CSV в seo-agent/raw/)"
+    "в очереди 9 planned"
   ],
   "actions": [
     {
@@ -31,21 +30,23 @@
     "daysLeft": "Ранг: Вебмастер API (показы/клики) + Wordstat live/CSV + подсказки. Частотность Wordstat без ключа не выдумывается."
   },
   "traffic": {
-    "status": "файлов нет — положи CSV в seo-agent/raw/"
+    "status": "Показов в Вебмастере: 0. Это ноль, не подтверждение спроса."
   },
   "positions": {
     "status": "спрос самообновляется",
     "top": [
       {
         "q": "ипотечный калькулятор",
-        "score": 2936300.0,
+        "score": 2936310.0,
         "clicks": 0.0,
         "impressions": 0.0,
         "freq": 293630.0,
-        "suggest": 0.0,
+        "suggest": 10.0,
         "sources": [
           "wordstat-json",
-          "wordstat-api"
+          "wordstat-api",
+          "seed",
+          "yandex-suggest"
         ],
         "cluster": "ipoteka",
         "page": "/mortgage.html",
@@ -53,14 +54,16 @@
       },
       {
         "q": "калькулятор отпускных",
-        "score": 1352470.0,
+        "score": 1352480.0,
         "clicks": 0.0,
         "impressions": 0.0,
         "freq": 135247.0,
-        "suggest": 0.0,
+        "suggest": 10.0,
         "sources": [
           "wordstat-json",
-          "wordstat-api"
+          "wordstat-api",
+          "seed",
+          "yandex-suggest"
         ],
         "cluster": "otpusknye",
         "page": "/vacation.html",
@@ -68,13 +71,15 @@
       },
       {
         "q": "калькулятор больничного",
-        "score": 994900.0,
+        "score": 994909.0,
         "clicks": 0.0,
         "impressions": 0.0,
         "freq": 99490.0,
-        "suggest": 0.0,
+        "suggest": 9.0,
         "sources": [
-          "wordstat-api"
+          "wordstat-api",
+          "seed",
+          "yandex-suggest"
         ],
         "cluster": "bolnichny",
         "page": "/sick.html",
@@ -96,13 +101,15 @@
       },
       {
         "q": "калькулятор отпускных онлайн",
-        "score": 409370.0,
+        "score": 409380.0,
         "clicks": 0.0,
         "impressions": 0.0,
         "freq": 40937.0,
-        "suggest": 0.0,
+        "suggest": 10.0,
         "sources": [
-          "wordstat-api"
+          "wordstat-api",
+          "yandex-suggest",
+          "seed"
         ],
         "cluster": "otpusknye",
         "page": "/vacation.html",
@@ -110,14 +117,16 @@
       },
       {
         "q": "калькулятор сложного процента",
-        "score": 404550.0,
+        "score": 404560.0,
         "clicks": 0.0,
         "impressions": 0.0,
         "freq": 40455.0,
-        "suggest": 0.0,
+        "suggest": 10.0,
         "sources": [
           "wordstat-json",
-          "wordstat-api"
+          "wordstat-api",
+          "seed",
+          "yandex-suggest"
         ],
         "cluster": "compound",
         "page": "/compound.html",
@@ -125,13 +134,14 @@
       },
       {
         "q": "калькулятор больничного листа в 2026 году онлайн",
-        "score": 146480.0,
+        "score": 146490.0,
         "clicks": 0.0,
         "impressions": 0.0,
         "freq": 14648.0,
-        "suggest": 0.0,
+        "suggest": 10.0,
         "sources": [
-          "wordstat-json"
+          "wordstat-json",
+          "yandex-suggest"
         ],
         "cluster": "bolnichny",
         "page": "/sick.html",
@@ -139,13 +149,15 @@
       },
       {
         "q": "отпускные за 14 дней",
-        "score": 137940.0,
+        "score": 137948.0,
         "clicks": 0.0,
         "impressions": 0.0,
         "freq": 13794.0,
-        "suggest": 0.0,
+        "suggest": 8.0,
         "sources": [
-          "wordstat-api"
+          "wordstat-api",
+          "seed",
+          "yandex-suggest"
         ],
         "cluster": "otpusknye-14",
         "page": "/articles/otpusknye-14-dney.html",
@@ -179,21 +191,18 @@
     "noindex": []
   },
   "health": {
-    "ok": 0,
+    "ok": 63,
     "bad": [],
-    "robots": "offline",
-    "indexnow_key": "offline",
-    "checked": 0
+    "robots": "200",
+    "indexnow_key": "200",
+    "checked": 63
   },
   "advisor": {
     "verdict": "yellow",
     "reasons": [
-      "в очереди 9 planned",
-      "не все контуры подключены: YANDEX_WEBMASTER_TOKEN (или CSV в seo-agent/raw/)"
+      "в очереди 9 planned"
     ],
-    "missing": [
-      "YANDEX_WEBMASTER_TOKEN (или CSV в seo-agent/raw/)"
-    ],
+    "missing": [],
     "tempo": "1 статья в сутки из пакета",
     "week": [
       "дрип очереди: annuitet-vs-differencirovannyy.html, bolnichny-procent-ot-stazha-kak.html, byudzhet-50-30-20.html",
