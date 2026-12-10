@@ -13,10 +13,9 @@
         "vol": 561
       },
       "demand": {
-        "score": 5610.0,
+        "score": 1.0,
         "sources": [
-          "wordstat-json",
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-10"
       }
@@ -31,9 +30,9 @@
         "vol": 16
       },
       "demand": {
-        "score": 160.0,
+        "score": 4.0,
         "sources": [
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-10"
       }
@@ -48,9 +47,9 @@
         "vol": 26
       },
       "demand": {
-        "score": 260.0,
+        "score": 10.0,
         "sources": [
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-10"
       }
@@ -65,9 +64,9 @@
         "vol": 8
       },
       "demand": {
-        "score": 80.0,
+        "score": 8.0,
         "sources": [
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-10"
       }
@@ -82,9 +81,10 @@
         "vol": 1
       },
       "demand": {
-        "score": 10.0,
+        "score": 11.0,
         "sources": [
-          "wordstat-api"
+          "wordstat-api",
+          "seed"
         ],
         "updated": "2026-12-10"
       }
@@ -99,9 +99,10 @@
         "vol": 5
       },
       "demand": {
-        "score": 50.0,
+        "score": 51.0,
         "sources": [
-          "wordstat-api"
+          "wordstat-api",
+          "seed"
         ],
         "updated": "2026-12-10"
       }
@@ -116,9 +117,9 @@
         "vol": 126
       },
       "demand": {
-        "score": 1260.0,
+        "score": 1.0,
         "sources": [
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-10"
       }
@@ -133,10 +134,9 @@
         "vol": 647
       },
       "demand": {
-        "score": 6470.0,
+        "score": 6.0,
         "sources": [
-          "wordstat-json",
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-10"
       }
@@ -151,9 +151,9 @@
         "vol": 40937
       },
       "demand": {
-        "score": 409370.0,
+        "score": 1.0,
         "sources": [
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-10"
       }
@@ -168,9 +168,9 @@
         "vol": 13794
       },
       "demand": {
-        "score": 137940.0,
+        "score": 1.0,
         "sources": [
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-10"
       }
@@ -185,9 +185,9 @@
         "vol": 83
       },
       "demand": {
-        "score": 830.0,
+        "score": 8.0,
         "sources": [
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-10"
       }
@@ -206,7 +206,7 @@
         "sources": [
           "seed"
         ],
-        "updated": "2026-12-09"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -223,7 +223,7 @@
         "sources": [
           "seed"
         ],
-        "updated": "2026-12-09"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -236,9 +236,9 @@
         "vol": 14648
       },
       "demand": {
-        "score": 146480.0,
+        "score": 1.0,
         "sources": [
-          "wordstat-json"
+          "yandex-suggest"
         ],
         "updated": "2026-12-10"
       }
@@ -257,7 +257,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-09"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -274,7 +274,7 @@
         "sources": [
           "seed"
         ],
-        "updated": "2026-12-09"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -292,7 +292,7 @@
           "seed",
           "yandex-suggest"
         ],
-        "updated": "2026-12-09"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -309,7 +309,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-09"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -326,7 +326,7 @@
         "sources": [
           "seed"
         ],
-        "updated": "2026-12-09"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -339,10 +339,9 @@
         "vol": 293630
       },
       "demand": {
-        "score": 2936300.0,
+        "score": 1.0,
         "sources": [
-          "wordstat-json",
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-10"
       }
@@ -361,7 +360,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-09"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -378,7 +377,7 @@
         "sources": [
           "seed"
         ],
-        "updated": "2026-12-09"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -395,7 +394,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-09"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -412,7 +411,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-09"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -429,7 +428,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-09"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -446,7 +445,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-09"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -463,7 +462,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-09"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -476,10 +475,9 @@
         "vol": 40455
       },
       "demand": {
-        "score": 404550.0,
+        "score": 1.0,
         "sources": [
-          "wordstat-json",
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-10"
       }
@@ -498,7 +496,7 @@
         "sources": [
           "seed"
         ],
-        "updated": "2026-12-09"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -515,7 +513,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-09"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -545,9 +543,9 @@
         "vol": 49
       },
       "demand": {
-        "score": 490.0,
+        "score": 1.0,
         "sources": [
-          "wordstat-json"
+          "yandex-suggest"
         ],
         "updated": "2026-12-10"
       }
@@ -562,10 +560,9 @@
         "vol": 101
       },
       "demand": {
-        "score": 1010.0,
+        "score": 1.0,
         "sources": [
-          "wordstat-json",
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-10"
       }
@@ -601,7 +598,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-09"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -618,7 +615,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-09"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -635,7 +632,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-09"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -1094,7 +1091,7 @@
         "sources": [
           "yandex-suggest"
         ],
-        "updated": "2026-12-09"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -1107,9 +1104,9 @@
         "vol": 10766
       },
       "demand": {
-        "score": 107660.0,
+        "score": 1.0,
         "sources": [
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-10"
       }
@@ -1124,9 +1121,9 @@
         "vol": 1169
       },
       "demand": {
-        "score": 11690.0,
+        "score": 2.0,
         "sources": [
-          "wordstat-api"
+          "yandex-suggest"
         ],
         "updated": "2026-12-10"
       }
