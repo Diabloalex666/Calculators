@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: https://mc.yandex.ru https://*.yandex.net https://*.yandex.ru https://top-fwz1.mail.ru; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://mc.yandex.ru https://yandex.ru https://*.yandex.ru https://top-fwz1.mail.ru; connect-src 'self' https://mc.yandex.ru https://*.yandex.ru https://finpulse-feedback.finraz.workers.dev https://top-fwz1.mail.ru; font-src 'self' data:; frame-src https://yandex.ru https://*.yandex.ru; upgrade-insecure-requests"
+    />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="120x120" href="icon-120.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <title>Калькулятор зарплаты на руки 2026 — НДФЛ 13/15/18/20/22% | FinPulse</title>
+    <meta
+      name="description"
+      content="Калькулятор зарплаты на руки 2026: прогрессивный НДФЛ, расчёт из оклада и суммы на руки, вычеты на детей, взносы работодателя."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://finraz.ru/salary" />
+    <meta property="og:title" content="Как посчитать зарплату на руки в 2026 — FinPulse" />
+    <meta property="og:description" content="Формула и пример расчёта зарплаты после НДФЛ. Бесплатный онлайн-калькулятор." />
+    <meta property="og:url" content="https://finraz.ru/salary" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:image" content="https://finraz.ru/apple-touch-icon.png" />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/style.css?v=18-mono" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Калькулятор зарплаты на руки",
+        "url": "https://finraz.ru/salary",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" },
+        "inLanguage": "ru-RU"
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a class="logo" href="/">Fin<span>Pulse</span></a>
+        <ul class="nav-links">
+          <li><a href="/#calculators">Калькуляторы</a></li>
+          <li><a href="/articles/">Статьи</a></li>
+          <li><a href="/about">О проекте</a></li>
+        </ul>
+      </nav>
+    </header>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Навигация">
+        <a href="/">Главная</a> → <span aria-current="page">Зарплата на руки</span>
+      </nav>
+
+      <section class="hero page-hero">
+        <h1>Калькулятор зарплаты на руки</h1>
+        <p>Расчёт из оклада или желаемой суммы на руки с прогрессивным НДФЛ 2026 и вычетами на детей.</p>
+      </section>
+
+      <div class="calc-workspace">
+        <div class="panel calc-params">
+          <p class="block-label">Параметры</p>
+          <form id="salary-form">
+            <div class="form-row">
+              <span class="block-label" style="margin-bottom:0.45rem">Считать</span>
+              <div class="segment" role="radiogroup" aria-label="Режим расчёта">
+                <label class="seg">
+                  <input type="radio" name="mode" value="gross" checked />
+                  <span>Из оклада</span>
+                </label>
+                <label class="seg">
+                  <input type="radio" name="mode" value="net" />
+                  <span>На руки</span>
+                </label>
+              </div>
+            </div>
+            <div class="form-row" data-field="gross">
+              <label for="gross">Оклад до НДФЛ, ₽/мес</label>
+              <input id="gross" name="gross" type="text" inputmode="numeric" autocomplete="off" value="120 000" />
+            </div>
+            <div class="form-row" data-field="net" hidden>
+              <label for="net">Сумма на руки, ₽/мес</label>
+              <input id="net" name="net" type="text" inputmode="numeric" autocomplete="off" value="87 000" />
+            </div>
+            <div class="slider-wrap">
+              <input id="amount-slider" type="range" min="20000" max="500000" step="1000" value="120000" aria-label="Сумма, ползунок" />
+              <div class="scale"><span>20 000</span><span>500 000</span></div>
+            </div>
+            <div class="form-row">
+              <label for="taxMode">НДФЛ</label>
+              <select id="taxMode" name="taxMode">
+                <option value="auto" selected>Авто — прогрессивная шкала 2026–2027</option>
+                <option value="manual">Фиксированная ставка</option>
+              </select>
+            </div>
+            <div class="form-row" data-field="manual-rate" hidden>
+              <label for="rate">Ставка НДФЛ</label>
+              <select id="rate" name="rate">
+                <option value="0.13" selected>13%</option>
+                <option value="0.15">15%</option>
+                <option value="0.18">18%</option>
+                <option value="0.2">20%</option>
+                <option value="0.22">22%</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <span class="field-name" id="children-name">Детей на вычете</span>
+              <div class="stepper">
+                <button type="button" id="children-dec" aria-label="Меньше детей">−</button>
+                <span class="stepper-label" id="children-label">Нет</span>
+                <button type="button" id="children-inc" aria-label="Больше детей">+</button>
+              </div>
+              <input type="hidden" id="children" name="children" value="0" />
+            </div>
+            <button class="calc-submit" type="submit">Рассчитать</button>
+          </form>
+        </div>
+
+        <aside class="result result-panel" id="result">
+          <p class="result-kicker">На руки в месяц</p>
+          <p class="result-hero" id="salary-net" aria-live="polite">—</p>
+          <p class="result-context">после НДФЛ · справочный расчёт</p>
+          <div class="result-row"><span>Оклад до НДФЛ</span><span id="salary-gross">—</span></div>
+          <div class="result-row"><span>НДФЛ в месяц</span><span id="salary-tax">—</span></div>
+          <div class="result-row"><span>Эффективная ставка</span><span id="salary-rate">—</span></div>
+          <div class="result-row"><span>Вычет на детей</span><span id="salary-deduction">—</span></div>
+          <div class="result-row quiet"><span>Год до НДФЛ</span><span id="salary-year">—</span></div>
+          <div class="result-row quiet"><span>Взносы работодателя (~30%)</span><span id="salary-employer">—</span></div>
+        </aside>
+      </div>
+
+      <section class="calc-ledger">
+        <h2 class="calc-steps-title">Пошаговый расчёт</h2>
+        <div id="salary-steps"></div>
+        <p class="note">
+          Прогрессивная шкала 2026–2027: 13% до 2,4 млн ₽/год, 15% — 2,4–5 млн, 18% — 5–20 млн,
+          20% — 20–50 млн, 22% — свыше 50 млн. Расчёт при равном доходе каждый месяц.
+          Без социальных и имущественных вычетов, районных коэффициентов и северных надбавок.
+        </p>
+      </section>
+
+      <section class="seo-block article-block">
+        <h2>Как посчитать зарплату на руки в 2026</h2>
+        <p>
+          Зарплата «на руки» — это сумма после удержания НДФЛ, которая приходит на карту.
+          В договоре и оффере обычно указывают зарплату <strong>до вычета налога</strong>.
+          Чтобы понять, сколько придёт на карту, из оклада вычитают НДФЛ.
+          Введите цифры в <a href="#salary-form">калькулятор выше</a> или посчитайте по формуле.
+        </p>
+
+        <h3>Формула зарплаты на руки</h3>
+        <p class="article-formula">
+          На руки = зарплата до НДФЛ − (зарплата до НДФЛ × ставка НДФЛ)
+        </p>
+        <p>
+          Или короче: <strong>на руки = оклад до НДФЛ × (1 − ставка)</strong>. При ставке 13% умножайте
+          оклад на 0,87, при 15% — на 0,85.
+        </p>
+
+        <h3>Пример расчёта</h3>
+        <p>
+          Зарплата в договоре — <strong>120&nbsp;000&nbsp;₽</strong>, ставка НДФЛ — <strong>13%</strong>:
+        </p>
+        <ol>
+          <li>НДФЛ: 120&nbsp;000 × 0,13 = <strong>15&nbsp;600&nbsp;₽</strong></li>
+          <li>На руки: 120&nbsp;000 − 15&nbsp;600 = <strong>104&nbsp;400&nbsp;₽</strong></li>
+          <li>Годовой доход до НДФЛ: 120&nbsp;000 × 12 = <strong>1&nbsp;440&nbsp;000&nbsp;₽</strong></li>
+        </ol>
+
+        <h3>НДФЛ 13/15/18/20/22% в 2026 году</h3>
+        <p>
+          С 2025 года действует <strong>пятиступенчатая прогрессивная шкала НДФЛ</strong>. В 2026 году
+          пороги не менялись:
+        </p>
+        <ul>
+          <li><strong>13%</strong> — годовой доход до 2,4 млн ₽</li>
+          <li><strong>15%</strong> — от 2,4 до 5 млн ₽</li>
+          <li><strong>18%</strong> — от 5 до 20 млн ₽</li>
+          <li><strong>20%</strong> — от 20 до 50 млн ₽</li>
+          <li><strong>22%</strong> — свыше 50 млн ₽</li>
+        </ul>
+        <p>
+          Повышенная ставка применяется только к сумме <strong>превышения</strong> порога, а не ко
+          всему доходу. Калькулятор считает налог автоматически и показывает разбивку по ступеням.
+        </p>
+
+        <h3>Чем «до НДФЛ» отличается от «на руки»</h3>
+        <ul>
+          <li><strong>До НДФЛ</strong> — сумма в трудовом договоре, до вычета налога.</li>
+          <li><strong>На руки</strong> — «чистыми», то что приходит на счёт.</li>
+        </ul>
+        <p>
+          При собеседовании уточняйте, о какой сумме идёт речь. 100&nbsp;000 ₽ в договоре при 13% —
+          это 87&nbsp;000 ₽ на руки, а не 100&nbsp;000.
+        </p>
+
+        <p class="article-note">
+          См. также:
+          <a href="/vacation">калькулятор отпускных</a> и
+          <a href="/budget">бюджет на месяц</a>.
+        </p>
+
+        <h2>Частые вопросы</h2>
+        <div class="faq-item">
+          <h3>Как посчитать зарплату на руки с 120 000 до НДФЛ?</h3>
+          <p>
+            120 000 × 0,13 = 15 600 ₽ налог. На руки: 104 400 ₽. В калькуляторе введите 120 000
+            и выберите ставку 13%.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Когда применяется НДФЛ 15%?</h3>
+          <p>
+            Когда годовой доход превысит 2,4 млн ₽. С части до 2,4 млн ₽ удерживают 13%,
+            с превышения до 5 млн ₽ — 15%. Выше 5 млн ₽ ставка на следующее превышение уже 18%,
+            затем 20% и 22%. Повышенная ставка берётся только с суммы сверх порога.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Учитывает ли калькулятор вычеты на детей?</h3>
+          <p>
+            Да. Кнопками «−» и «+» укажите число детей — применится стандартный вычет: 1 400 ₽ на первого
+            и второго, 3 000 ₽ на третьего и каждого следующего. Социальные и имущественные
+            вычеты не учитываются.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Как посчитать, какой нужен оклад, чтобы получать 100 000 на руки?</h3>
+          <p>
+            Выберите режим «На руки», введите 100 000 — калькулятор покажет
+            нужный оклад с учётом прогрессивного НДФЛ и вычетов.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Можно ли посчитать «на руки» и «до НДФЛ» друг из друга?</h3>
+          <p>
+            Да. На руки = оклад × (1 − ставка). Оклад = сумма на руки ÷ (1 − ставка). При 13%: оклад ≈ сумма на руки ÷ 0,87.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Изменились ли ставки НДФЛ в 2026 году?</h3>
+          <p>
+            С 2025 года действует пятиступенчатая шкала 13/15/18/20/22%. В 2026 году пороги
+            и ставки не менялись. На 2027 год в обзоре налогового законодательства от 8 декабря 2026 года
+            пороги те же. Первый порог — 2,4 млн ₽ годового дохода (≈ 200 000 ₽/мес).
+          </p>
+        </div>
+      </section>
+
+      <nav class="related-calc" aria-label="Другие калькуляторы">
+        <h2>Другие калькуляторы</h2>
+        <ul>
+          <li><a href="/vacation">Калькулятор отпускных онлайн</a></li>
+          <li><a href="/sick">Калькулятор больничного</a></li>
+          <li><a href="/budget">Бюджет на месяц</a></li>
+        </ul>
+      </nav>
+
+      <div class="ad-slot no-print" data-rsya-slot aria-hidden="true"></div>
+
+      <div class="donate no-print">
+        <strong>Поддержать проект</strong>
+        <p class="note" style="margin-top: 0.5rem">Если калькулятор помог — можно оставить чаевые.</p>
+        <a
+          class="donate-btn"
+          style="color:#fff;background:#0f766e"
+          href="https://boosty.to/alexeyvasilev/donate"
+          data-boosty-link
+          target="_blank"
+          rel="noopener"
+          >Поддержать на Boosty</a
+        >
+      </div>
+
+      <section class="feedback no-print" id="feedback">
+        <h2>Предложить калькулятор или идею</h2>
+        <p class="note">Расскажите, чего не хватает — мы читаем все сообщения.</p>
+        <form id="feedback-form" class="feedback-form" novalidate>
+          <div class="form-row">
+            <label for="feedback-message">Ваше сообщение</label>
+            <textarea
+              id="feedback-message"
+              name="message"
+              rows="4"
+              required
+              minlength="5"
+              maxlength="4000"
+              placeholder="Например: калькулятор декретных или налоговый вычет"
+            ></textarea>
+          </div>
+          <div class="form-row">
+            <label for="feedback-contact">Контакт для ответа (необязательно)</label>
+            <input
+              id="feedback-contact"
+              name="contact"
+              type="text"
+              maxlength="100"
+              placeholder="Email или @username"
+            />
+          </div>
+          <input type="text" name="website" class="feedback-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label class="feedback-consent">
+            <input type="checkbox" name="consent" required />
+            <span>Согласен на <a href="/privacy" target="_blank" rel="noopener">обработку персональных данных</a></span>
+          </label>
+          <button type="submit" class="feedback-submit">Отправить</button>
+          <p id="feedback-status" class="feedback-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <footer class="site-footer">
+        <p class="footer-nav">
+          <a href="/">← Все калькуляторы</a>
+          · <a href="/#feedback">Предложить идею</a>
+        </p>
+        <p class="footer-nav">
+          <a href="/about">О проекте</a>
+          · <a href="/privacy">Конфиденциальность</a>
+          · <a href="/terms">Соглашение</a>
+        </p>
+        <p class="footer-copy">© FinPulse</p>
+      </footer>
+    </div>
+    <script src="js/common.js?v=5"></script>
+    <script src="js/calculators.js?v=43"></script>
+    <div class="dock no-print" aria-live="polite">
+      <span>На руки</span>
+      <strong id="dock-net">—</strong>
+    </div>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const net = document.getElementById("salary-net");
+        const dock = document.getElementById("dock-net");
+        const form = document.getElementById("salary-form");
+        const slider = document.getElementById("amount-slider");
+        const childrenInput = document.getElementById("children");
+        const childrenLabel = document.getElementById("children-label");
+        const dec = document.getElementById("children-dec");
+        const inc = document.getElementById("children-inc");
+        const names = ["Нет", "1 ребёнок", "2 детей", "3 ребёнка", "4 ребёнка"];
+
+        const grouped = (value) =>
+          new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 }).format(Math.round(Number(value) || 0));
+
+        const activeAmount = () => (form.mode.value === "net" ? form.net : form.gross);
+
+        const pullSlider = () => {
+          const value = parseNumber(activeAmount().value);
+          const max = Number(slider.max);
+          const min = Number(slider.min);
+          slider.value = String(Math.min(max, Math.max(min, value || min)));
+          slider.setAttribute("aria-label", form.mode.value === "net" ? "Сумма на руки, ползунок" : "Оклад до НДФЛ, ползунок");
+        };
+
+        const paintChildren = () => {
+          const count = Math.max(0, Math.min(4, parseNumber(childrenInput.value)));
+          childrenInput.value = String(count);
+          childrenLabel.textContent = names[count];
+          dec.disabled = count <= 0;
+          inc.disabled = count >= 4;
+        };
+
+        const setChildren = (next) => {
+          childrenInput.value = String(next);
+          paintChildren();
+          childrenInput.dispatchEvent(new Event("input", { bubbles: true }));
+        };
+
+        if (net && dock) {
+          const sync = () => { dock.textContent = net.textContent; };
+          new MutationObserver(sync).observe(net, { childList: true, characterData: true, subtree: true });
+          sync();
+        }
+
+        form.addEventListener("input", (event) => {
+          if (event.target === slider) {
+            activeAmount().value = grouped(slider.value);
+          }
+        }, true);
+
+        form.addEventListener("input", (event) => {
+          if (event.target === form.gross || event.target === form.net || event.target.name === "mode") pullSlider();
+        });
+
+        form.addEventListener("focusout", (event) => {
+          if (event.target === form.gross || event.target === form.net) {
+            event.target.value = grouped(parseNumber(event.target.value));
+          }
+        });
+
+        form.addEventListener("submit", () => {
+          net.classList.remove("is-fresh");
+          void net.offsetWidth;
+          net.classList.add("is-fresh");
+        });
+
+        dec.addEventListener("click", () => setChildren(parseNumber(childrenInput.value) - 1));
+        inc.addEventListener("click", () => setChildren(parseNumber(childrenInput.value) + 1));
+        paintChildren();
+        pullSlider();
+      });
+    </script>
+    <script src="js/config.js?v=6"></script>
+    <script src="js/analytics.js?v=6"></script>
+    <script src="js/seo.js?v=5"></script>
+    <script src="js/feedback.js?v=9"></script>
+  </body>
+</html>

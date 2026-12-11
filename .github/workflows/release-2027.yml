@@ -1,0 +1,118 @@
+name: Release 2027
+
+on:
+  schedule:
+    # 00:00–02:00 МСК 1 января (21:00–23:00 UTC 31 декабря)
+    - cron: "0 21-23 31 12 *"
+    # весь день 1 января, если очередь GitHub задержит запуск
+    - cron: "15 * 1 1 *"
+    # утро 2 января — запас, если 1 января действие не прошло
+    - cron: "15 0-8 2 1 *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Применить до 1 января"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    outputs:
+      should_deploy: ${{ steps.gate.outputs.should_deploy }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - id: gate
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.force == 'true' && '1' || '0' }}
+        run: |
+          set -euo pipefail
+          python scheduled/2027-01-01/apply.py | tee "$RUNNER_TEMP/apply.log"
+          if ! git diff --quiet || [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Публикация расчётов 2027 года"
+            git push origin HEAD:main
+          fi
+          if [ -f scheduled/2027-01-01/APPLIED ] && [ ! -f scheduled/2027-01-01/LIVE ]; then
+            echo "should_deploy=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_deploy=0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build public tree
+        if: steps.gate.outputs.should_deploy == '1'
+        run: bash scripts/build-public-tree.sh
+
+      - uses: actions/configure-pages@v5
+        if: steps.gate.outputs.should_deploy == '1'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.gate.outputs.should_deploy == '1'
+        with:
+          path: _site
+
+  deploy:
+    needs: release
+    if: needs.release.outputs.should_deploy == '1'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  mark:
+    needs: [release, deploy]
+    if: needs.release.outputs.should_deploy == '1'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Remember that this release is already on the site
+        run: |
+          set -euo pipefail
+          if [ -f scheduled/2027-01-01/LIVE ]; then
+            exit 0
+          fi
+          printf 'ok\n' > scheduled/2027-01-01/LIVE
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scheduled/2027-01-01/LIVE
+          git commit -m "Отметить, что расчёты 2027 уже на сайте"
+          git push origin HEAD:main
+
+  indexnow:
+    needs: [release, deploy]
+    if: needs.release.outputs.should_deploy == '1'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tell IndexNow about the updated sitemap
+        run: sleep 90 && python scripts/indexnow.py

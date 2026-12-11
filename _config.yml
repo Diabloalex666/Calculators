@@ -4,6 +4,8 @@
 exclude:
   - seo-agent
   - seo-agent/
+  - scheduled
+  - scheduled/
   - scripts
   - scripts/
   - worker

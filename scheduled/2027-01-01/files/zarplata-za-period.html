@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: https://mc.yandex.ru https://*.yandex.net https://*.yandex.ru https://top-fwz1.mail.ru; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://mc.yandex.ru https://yandex.ru https://*.yandex.ru https://top-fwz1.mail.ru; connect-src 'self' https://mc.yandex.ru https://*.yandex.ru https://finpulse-feedback.finraz.workers.dev https://top-fwz1.mail.ru; font-src 'self' data:; frame-src https://yandex.ru https://*.yandex.ru; upgrade-insecure-requests"
+    />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="120x120" href="icon-120.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <title>Калькулятор зарплаты за период 2026–2027 | FinPulse</title>
+    <meta
+      name="description"
+      content="Зарплата за выбранный период 2026 или 2027: оклад делится на норму месяца по производственному календарю и умножается на отмеченные дни или часы. Больничный не входит. Оценка, не расчётный листок."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://finraz.ru/zarplata-za-period" />
+    <meta property="og:title" content="Калькулятор зарплаты за период — FinPulse" />
+    <meta
+      property="og:description"
+      content="Оклад за отмеченные дни или часы по производственному календарю 2026 и 2027. Это оценка, не расчётный листок."
+    />
+    <meta property="og:url" content="https://finraz.ru/zarplata-za-period" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:image" content="https://finraz.ru/apple-touch-icon.png" />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/style.css?v=34-no-cal-scroll" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Калькулятор зарплаты за период",
+        "url": "https://finraz.ru/zarplata-za-period",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" },
+        "inLanguage": "ru-RU"
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a class="logo" href="/">Fin<span>Pulse</span></a>
+        <ul class="nav-links">
+          <li><a href="/#calculators">Калькуляторы</a></li>
+          <li><a href="/articles/">Статьи</a></li>
+          <li><a href="/about">О проекте</a></li>
+        </ul>
+      </nav>
+    </header>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Навигация">
+        <a href="/">Главная</a> → <span aria-current="page">Зарплата за период</span>
+      </nav>
+
+      <section class="hero page-hero">
+        <h1>Калькулятор зарплаты за выбранный период</h1>
+        <p>Оклад за отмеченные дни или часы. Норма месяца — из производственного календаря на 2026 или 2027 год. Даты одного расчёта не переходят через Новый год.</p>
+      </section>
+
+      <div class="calc-workspace">
+        <div class="panel calc-params">
+          <p class="block-label">Параметры</p>
+          <form id="period-form">
+            <div class="form-row">
+              <div class="pay-sum-label">
+                <label for="net">Сумма на руки, ₽/мес</label>
+                <button type="button" class="pay-fold-btn" id="pay-fold" aria-expanded="false" aria-controls="pay-fold-panel">Оклад и надбавка</button>
+              </div>
+              <input id="net" name="net" type="text" inputmode="numeric" autocomplete="off" value="87 000" />
+              <p class="period-mark-hint">Сумма за полный месяц. Кнопка «Оклад и надбавка» показывает оклад и надбавку, из которых она сложилась.</p>
+              <div id="pay-fold-panel" class="pay-fold-panel" hidden>
+                <label for="gross">Оклад до налога, ₽/мес</label>
+                <input id="gross" name="gross" type="text" inputmode="numeric" autocomplete="off" value="100 000" />
+                <label for="allowance">Персональная надбавка до НДФЛ, ₽/мес</label>
+                <input id="allowance" name="allowance" type="text" inputmode="numeric" autocomplete="off" value="0" />
+              </div>
+            </div>
+            <div class="form-row">
+              <span class="block-label" style="margin-bottom: 0.45rem">Считать</span>
+              <div class="segment" role="radiogroup" aria-label="Дни или часы">
+                <label class="seg">
+                  <input type="radio" name="countMode" value="days" checked />
+                  <span>По дням</span>
+                </label>
+                <label class="seg">
+                  <input type="radio" name="countMode" value="hours" />
+                  <span>По часам</span>
+                </label>
+              </div>
+              <p class="period-mark-hint">По дням считает календарь. По часам — только число часов, календарь скрыт.</p>
+            </div>
+            <div class="form-row" data-field="by-days">
+              <div class="pay-day-grid">
+                <label for="from">Начало периода</label>
+                <label for="to">Конец периода</label>
+                <input id="from" name="from" type="text" inputmode="text" autocomplete="off" maxlength="10" placeholder="ДД.ММ.ГГГГ" />
+                <input id="to" name="to" type="text" inputmode="text" autocomplete="off" maxlength="10" placeholder="ДД.ММ.ГГГГ" />
+              </div>
+            </div>
+            <div class="form-row" data-field="by-days">
+              <span class="block-label" style="margin-bottom: 0.45rem">Отметка на календаре</span>
+              <div role="radiogroup" aria-label="Что отметить">
+                <div class="segment segment-3">
+                  <label class="seg">
+                    <input type="radio" name="markMode" value="work" checked />
+                    <span>Отработал</span>
+                  </label>
+                  <label class="seg">
+                    <input type="radio" name="markMode" value="sick" />
+                    <span>Болел</span>
+                  </label>
+                  <label class="seg">
+                    <input type="radio" name="markMode" value="vacation" />
+                    <span>Отпуск</span>
+                  </label>
+                </div>
+                <div class="mark-caption-row mark-caption-3">
+                  <p class="period-mark-hint" id="mark-work-count">0 дн.</p>
+                  <p class="period-mark-hint" id="mark-sick-count">0 дн.</p>
+                  <p class="period-mark-hint" id="mark-vacation-count">0 дн.</p>
+                </div>
+                <div id="period-sick-fields" hidden>
+                  <p class="period-mark-hint">Кнопка «Болел» открывает доход за два года и стаж. Дни берутся с календаря.</p>
+                  <label for="period-sick-mode">Доход за 2 года</label>
+                  <select id="period-sick-mode" name="sickIncomeMode">
+                    <option value="total" selected>Общая сумма</option>
+                    <option value="split">Отдельно 2024 и 2025</option>
+                  </select>
+                  <div data-field="period-sick-total">
+                    <label for="period-sick-income">Доход за 2 года (₽, с НДФЛ)</label>
+                    <input id="period-sick-income" name="sickIncome2y" type="text" inputmode="numeric" autocomplete="off" />
+                  </div>
+                  <div data-field="period-sick-split" hidden>
+                    <label for="period-sick-2024">Доход за 2024 год (₽)</label>
+                    <input id="period-sick-2024" name="sickIncome2024" type="text" inputmode="numeric" autocomplete="off" />
+                    <label for="period-sick-2025">Доход за 2025 год (₽)</label>
+                    <input id="period-sick-2025" name="sickIncome2025" type="text" inputmode="numeric" autocomplete="off" />
+                  </div>
+                  <label for="period-sick-rate">Процент от среднего (стаж)</label>
+                  <select id="period-sick-rate" name="sickRate">
+                    <option value="0.6">60% — стаж менее 5 лет</option>
+                    <option value="0.8">80% — стаж 5–8 лет</option>
+                    <option value="1" selected>100% — стаж 8+ лет</option>
+                  </select>
+                </div>
+                <div id="period-vacation-fields" hidden>
+                  <p class="period-mark-hint">Кнопка «Отпуск» открывает доход за расчётный период. Дни берутся с календаря.</p>
+                  <label for="period-vacation-mode">Способ ввода дохода</label>
+                  <select id="period-vacation-mode" name="vacationIncomeMode">
+                    <option value="yearly" selected>Доход за 12 месяцев</option>
+                    <option value="monthly">Средняя зарплата в месяц</option>
+                  </select>
+                  <div data-field="period-vacation-year">
+                    <label for="period-vacation-income">Доход за 12 месяцев (₽)</label>
+                    <input id="period-vacation-income" name="vacationIncome" type="text" inputmode="numeric" autocomplete="off" />
+                  </div>
+                  <div data-field="period-vacation-month" hidden>
+                    <label for="period-vacation-monthly">Средняя зарплата в месяц (₽)</label>
+                    <input id="period-vacation-monthly" name="vacationMonthly" type="text" inputmode="numeric" autocomplete="off" />
+                  </div>
+                  <label for="period-vacation-months">Месяцев в расчётном периоде</label>
+                  <input id="period-vacation-months" name="vacationMonths" type="number" value="12" min="1" max="12" />
+                </div>
+              </div>
+              <p class="period-mark-hint">Выберите «Отработал», «Болел» или «Отпуск». Клик и протягивание ставят эту отметку. Повторный клик по ней снимает её.</p>
+            </div>
+            <div class="form-row" data-field="by-days">
+              <div class="segment" role="radiogroup" aria-label="День аванса или зарплаты">
+                <label class="seg">
+                  <input type="radio" name="markMode" value="advance" />
+                  <span>Аванс</span>
+                </label>
+                <label class="seg">
+                  <input type="radio" name="markMode" value="salary" />
+                  <span>Зарплата</span>
+                </label>
+              </div>
+            </div>
+            <div class="form-row" data-field="by-days">
+              <div class="pay-day-grid">
+                <label for="advance-day">День аванса</label>
+                <label for="salary-day">День зарплаты</label>
+                <input id="advance-day" name="advanceDay" type="text" inputmode="text" autocomplete="off" maxlength="10" placeholder="ДД.ММ.ГГГГ" />
+                <input id="salary-day" name="salaryDay" type="text" inputmode="text" autocomplete="off" maxlength="10" placeholder="ДД.ММ.ГГГГ" />
+              </div>
+            </div>
+            <div class="form-row">
+              <span class="block-label" style="margin-bottom: 0.45rem">Выплата в день аванса</span>
+              <div class="segment" role="radiogroup" aria-label="Как задан аванс">
+                <label class="seg">
+                  <input type="radio" name="advanceMode" value="half" checked />
+                  <span>50% оклада</span>
+                </label>
+                <label class="seg">
+                  <input type="radio" name="advanceMode" value="custom" />
+                  <span>Своя сумма</span>
+                </label>
+              </div>
+              <p class="period-mark-hint">50% считается по отработанным дням с 1 по 15. Своя сумма — если аванс другой.</p>
+            </div>
+            <div class="form-row" data-field="advance-custom" hidden>
+              <label for="advance-amount">Своя сумма аванса, ₽</label>
+              <input id="advance-amount" name="advanceAmount" type="text" inputmode="numeric" autocomplete="off" value="0" />
+            </div>
+            <div class="form-row" data-field="by-hours" hidden>
+              <label for="worked-hours">Отработано часов</label>
+              <input id="worked-hours" name="workedHours" type="number" min="0" step="0.5" value="0" max="744" />
+            </div>
+            <div class="form-row" data-field="by-hours" hidden>
+              <label for="norm-year">Год нормы часов</label>
+              <select id="norm-year" name="normYear">
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
+              </select>
+            </div>
+            <div class="form-row" data-field="by-hours" hidden>
+              <label for="norm-month">Месяц нормы часов</label>
+              <select id="norm-month" name="normMonth"></select>
+            </div>
+            <div class="form-row" data-field="by-days">
+              <label for="overtime">Переработка, часы</label>
+              <input id="overtime" name="overtime" type="number" min="0" step="0.5" value="0" max="744" />
+            </div>
+            <div class="form-row" data-field="by-days">
+              <span class="block-label" style="margin-bottom: 0.45rem">Оплата переработки</span>
+              <div class="segment" role="radiogroup" aria-label="Коэффициент переработки">
+                <label class="seg">
+                  <input type="radio" name="overtimeMode" value="flat" />
+                  <span>1×</span>
+                </label>
+                <label class="seg">
+                  <input type="radio" name="overtimeMode" value="tk" checked />
+                  <span>Как в ТК РФ</span>
+                </label>
+              </div>
+              <p class="period-mark-hint">1× — та же оплата за час. Как в ТК РФ — повышенная оплата сверхурочных.</p>
+            </div>
+            <div class="form-row">
+              <button type="button" class="pay-fold-btn" id="paid-fold" aria-expanded="false" aria-controls="paid-fold-panel">Выплачено по факту</button>
+              <div id="paid-fold-panel" class="pay-fold-panel" hidden>
+                <label for="paid-fact">Выплачено по факту, ₽</label>
+                <input id="paid-fact" name="paidFact" type="text" inputmode="numeric" autocomplete="off" />
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="period-sticky">
+          <div class="period-cal-pin">
+          <div id="period-calendar" data-field="by-days" aria-label="Производственный календарь 2026 и 2027"></div>
+          <div class="period-palette" id="period-palette" role="group" aria-label="Цвет отметки на календаре">
+            <button type="button" class="period-swatch is-selected" data-paint="work" aria-pressed="true">
+              <span class="period-swatch-chip period-swatch-work" aria-hidden="true"></span>
+              Работа
+            </button>
+            <button type="button" class="period-swatch" data-paint="sick" aria-pressed="false">
+              <span class="period-swatch-chip period-swatch-sick" aria-hidden="true"></span>
+              Болел
+            </button>
+            <button type="button" class="period-swatch" data-paint="vacation" aria-pressed="false">
+              <span class="period-swatch-chip period-swatch-vacation" aria-hidden="true"></span>
+              Отпуск
+            </button>
+            <button type="button" class="period-swatch period-swatch-reset" data-palette-reset="1">Сброс</button>
+          </div>
+          <p class="period-mark-hint" id="period-cal-hint">Серые дни — выходные и праздники. В расчёт они попадут, только если отметить работу.</p>
+          </div>
+        <aside class="result result-panel" id="result">
+          <p class="result-kicker">На руки</p>
+          <p class="result-hero" id="period-net" aria-live="polite">—</p>
+          <p class="period-fact-diff" id="period-fact-diff" hidden></p>
+          <p class="result-context">Оценка, не расчётный листок</p>
+          <div class="result-row"><span>Выплата в день аванса</span><span id="period-advance">—</span></div>
+          <div class="result-row"><span>Остаток в день зарплаты</span><span id="period-rest">—</span></div>
+          <div class="result-row"><span>Больничный на руки</span><span id="period-sick-net">—</span></div>
+          <div class="result-row"><span>Отпускные на руки</span><span id="period-vacation-net">—</span></div>
+          <div class="result-row"><span>До НДФЛ</span><span id="period-before">—</span></div>
+          <div class="result-row"><span>НДФЛ</span><span id="period-ndfl">—</span></div>
+          <div class="result-row"><span>Оклад до налога</span><span id="period-salary">—</span></div>
+          <div class="result-row" id="period-overtime-row"><span>Переработка до НДФЛ</span><span id="period-overtime">—</span></div>
+        </aside>
+        </div>
+      </div>
+
+      <section class="calc-ledger">
+        <h2 class="calc-steps-title">Пошаговый расчёт</h2>
+        <div id="period-steps"></div>
+        <p class="note">Это оценка, не расчётный листок.</p>
+      </section>
+
+      <section class="seo-block article-block">
+        <h2>Как считается оплата за период</h2>
+        <p>
+          По каждому месяцу отдельно: оклад до налога делится на норму этого месяца
+          и умножается на отработанные дни или часы.
+          День болезни или отпуска в оплату по окладу не входит.
+          Итог складывает отработку, больничный и отпуск теми же формулами, что
+          <a href="/sick">калькулятор больничного</a> и
+          <a href="/vacation">калькулятор отпускных</a>.
+        </p>
+        <p class="article-formula">Оклад ÷ норма месяца × отработанные дни или часы</p>
+        <p>
+          Норма дней и часов при 40-часовой неделе взята из
+          <a href="https://www.consultant.ru/law/ref/calendar/proizvodstvennye/2026/">производственного календаря на 2026 год</a>
+          и <a href="https://www.consultant.ru/law/ref/calendar/proizvodstvennye/2027/">на 2027 год</a>
+          (<a href="https://www.consultant.ru/document/cons_doc_LAW_544706/">постановление Правительства от 17.09.2026 № 1187</a>).
+          В 2026 году перенос — по
+          <a href="https://www.consultant.ru/document/cons_doc_LAW_515170/">постановлению от 24.09.2025 № 1466</a>:
+          с 3 января на 9 января и с 4 января на 31 декабря.
+          Сокращённые дни 2026: 30 апреля, 8 мая, 11 июня и 3 ноября.
+          В 2027 году перенос: со 2 января на 5 ноября, с 3 января на 31 декабря, с 20 февраля на 22 февраля.
+          Сокращённые дни 2027: 20 февраля, 30 апреля, 11 июня и 3 ноября.
+          Календарь 2027 года, НДФЛ и больничный — в материале <a href="/news">«2027 год: выходные, НДФЛ и больничный»</a>.
+          В режиме «по часам» введите отработанные часы и месяц: оклад делится на норму часов этого месяца из того же календаря.
+        </p>
+        <h3>НДФЛ и переработка</h3>
+        <p>
+          Если введена сумма на руки, оклад до налога находится так же, как в
+          <a href="/salary">калькуляторе зарплаты</a>, по прогрессивной шкале.
+          С суммы за период удерживается НДФЛ по ставке этого оклада.
+          Переработка «как в ТК РФ» — по
+          <a href="https://www.consultant.ru/document/cons_doc_LAW_34683/c6eeef5fbf30c0b7f380760295dd5d0b47730bdb/">ст. 152 ТК РФ</a>:
+          первые два часа не менее чем в полуторном размере, последующие — не менее чем в двойном.
+          Со 121-го часа в году каждый час не менее чем в двойном размере; отдельного годового счётчика на странице нет,
+          поэтому полуторный размер остаётся на первых двух часах введённой переработки.
+        </p>
+      </section>
+
+      <nav class="related-calc" aria-label="Другие калькуляторы">
+        <h2>Другие калькуляторы</h2>
+        <ul>
+          <li><a href="/salary">Калькулятор зарплаты на руки</a></li>
+          <li><a href="/sick">Калькулятор больничного</a></li>
+          <li><a href="/dismissal">Расчёт при увольнении</a></li>
+        </ul>
+      </nav>
+
+      <div class="donate no-print">
+        <strong>Поддержать проект</strong>
+        <p class="note" style="margin-top: 0.5rem">Если калькулятор помог — можно оставить чаевые.</p>
+        <a
+          class="donate-btn"
+          href="https://boosty.to/alexeyvasilev/donate"
+          data-boosty-link
+          target="_blank"
+          rel="noopener"
+          >Поддержать на Boosty</a
+        >
+      </div>
+
+      <section class="feedback no-print" id="feedback">
+        <h2>Предложить калькулятор или идею</h2>
+        <p class="note">Расскажите, чего не хватает — мы читаем все сообщения.</p>
+        <form id="feedback-form" class="feedback-form" novalidate>
+          <div class="form-row">
+            <label for="feedback-message">Ваше сообщение</label>
+            <textarea id="feedback-message" name="message" rows="4" required minlength="5" maxlength="4000" placeholder="Например: калькулятор рефинансирования"></textarea>
+          </div>
+          <div class="form-row">
+            <label for="feedback-contact">Контакт для ответа (необязательно)</label>
+            <input id="feedback-contact" name="contact" type="text" maxlength="100" placeholder="Email или @username" />
+          </div>
+          <input type="text" name="website" class="feedback-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label class="feedback-consent">
+            <input type="checkbox" name="consent" required />
+            <span>Согласен на <a href="/privacy" target="_blank" rel="noopener">обработку персональных данных</a></span>
+          </label>
+          <button type="submit" class="feedback-submit">Отправить</button>
+          <p id="feedback-status" class="feedback-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <footer class="site-footer">
+        <p class="footer-links">
+          <a href="/">Главная</a>
+          · <a href="/zarplata-za-period">Зарплата за период</a>
+          · <a href="/salary">Зарплата</a>
+          · <a href="/vacation">Отпускные</a>
+          · <a href="/sick">Больничный</a>
+          · <a href="/mortgage">Ипотека</a>
+          · <a href="/credit">Кредит</a>
+          · <a href="/dismissal">Увольнение</a>
+          · <a href="/articles/">Статьи</a>
+        </p>
+        <p class="footer-note">Калькулятор предоставляет справочные расчёты. Калькулятор не является юридической или бухгалтерской консультацией.</p>
+        <p class="footer-nav">
+          <a href="/about">О проекте</a>
+          · <a href="/privacy">Конфиденциальность</a>
+          · <a href="/terms">Соглашение</a>
+        </p>
+        <p class="footer-copy">© FinPulse</p>
+      </footer>
+    </div>
+    <script src="js/common.js?v=5"></script>
+    <script src="js/calculators.js?v=51"></script>
+    <script src="js/config.js?v=6"></script>
+    <script src="js/analytics.js?v=6"></script>
+    <script src="js/seo.js?v=5"></script>
+    <script src="js/feedback.js?v=9"></script>
+  </body>
+</html>
