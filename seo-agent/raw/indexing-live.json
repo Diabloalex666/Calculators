@@ -1,0 +1,306 @@
+{
+  "updated": "2026-12-11",
+  "error": null,
+  "user_id": 1035357254,
+  "host_id": "https:finraz.ru:443",
+  "summary": {
+    "ok": true,
+    "data": {
+      "sqi": 0,
+      "excluded_pages_count": 0,
+      "searchable_pages_count": 9,
+      "site_problems": {
+        "RECOMMENDATION": 2
+      }
+    }
+  },
+  "diagnostics": {
+    "ok": true,
+    "data": {
+      "problems": {
+        "URL_ALERT_4XX": {
+          "severity": "RECOMMENDATION",
+          "state": "NOT_APPLICABLE",
+          "last_state_update": null
+        },
+        "TOO_MANY_DOMAINS_ON_SEARCH": {
+          "severity": "POSSIBLE_PROBLEM",
+          "state": "ABSENT",
+          "last_state_update": null
+        },
+        "ERRORS_IN_SITEMAPS": {
+          "severity": "POSSIBLE_PROBLEM",
+          "state": "ABSENT",
+          "last_state_update": null
+        },
+        "URL_ALERT_5XX": {
+          "severity": "CRITICAL",
+          "state": "NOT_APPLICABLE",
+          "last_state_update": null
+        },
+        "VIDEOHOST_OFFER_FAILED": {
+          "severity": "POSSIBLE_PROBLEM",
+          "state": "ABSENT",
+          "last_state_update": null
+        },
+        "NO_SITEMAPS": {
+          "severity": "POSSIBLE_PROBLEM",
+          "state": "ABSENT",
+          "last_state_update": null
+        },
+        "MAIN_MIRROR_IS_NOT_HTTPS": {
+          "severity": "POSSIBLE_PROBLEM",
+          "state": "ABSENT",
+          "last_state_update": null
+        },
+        "THREATS": {
+          "severity": "FATAL",
+          "state": "ABSENT",
+          "last_state_update": null
+        },
+        "INSIGNIFICANT_CGI_PARAMETER": {
+          "severity": "RECOMMENDATION",
+          "state": "NOT_APPLICABLE",
+          "last_state_update": null
+        },
+        "MAIN_PAGE_REDIRECTS": {
+          "severity": "POSSIBLE_PROBLEM",
+          "state": "NOT_APPLICABLE",
+          "last_state_update": null
+        },
+        "FAVICON_PROBLEM": {
+          "severity": "RECOMMENDATION",
+          "state": "ABSENT",
+          "last_state_update": null
+        },
+        "SOFT_404": {
+          "severity": "POSSIBLE_PROBLEM",
+          "state": "ABSENT",
+          "last_state_update": "2026-10-03T05:07:41.341+03:00"
+        },
+        "DOCUMENTS_MISSING_DESCRIPTION": {
+          "severity": "POSSIBLE_PROBLEM",
+          "state": "ABSENT",
+          "last_state_update": null
+        },
+        "NOT_IN_SPRAV": {
+          "severity": "RECOMMENDATION",
+          "state": "PRESENT",
+          "last_state_update": "2026-09-30T07:41:49.370+03:00"
+        },
+        "BIG_FAVICON_ABSENT": {
+          "severity": "RECOMMENDATION",
+          "state": "ABSENT",
+          "last_state_update": null
+        },
+        "ERROR_IN_ROBOTS_TXT": {
+          "severity": "POSSIBLE_PROBLEM",
+          "state": "ABSENT",
+          "last_state_update": null
+        },
+        "NO_METRIKA_COUNTER_BINDING": {
+          "severity": "POSSIBLE_PROBLEM",
+          "state": "ABSENT",
+          "last_state_update": "2026-07-07T11:32:51.742+03:00"
+        },
+        "CONNECT_FAILED": {
+          "severity": "FATAL",
+          "state": "NOT_APPLICABLE",
+          "last_state_update": null
+        },
+        "NO_ROBOTS_TXT": {
+          "severity": "POSSIBLE_PROBLEM",
+          "state": "NOT_APPLICABLE",
+          "last_state_update": null
+        },
+        "DOCUMENTS_MISSING_TITLE": {
+          "severity": "POSSIBLE_PROBLEM",
+          "state": "ABSENT",
+          "last_state_update": null
+        },
+        "FAVICON_ERROR": {
+          "severity": "POSSIBLE_PROBLEM",
+          "state": "ABSENT",
+          "last_state_update": null
+        },
+        "NOT_MOBILE_FRIENDLY": {
+          "severity": "RECOMMENDATION",
+          "state": "NOT_APPLICABLE",
+          "last_state_update": null
+        },
+        "SLOW_AVG_RESPONSE_TIME": {
+          "severity": "CRITICAL",
+          "state": "NOT_APPLICABLE",
+          "last_state_update": null
+        },
+        "DISALLOWED_IN_ROBOTS": {
+          "severity": "FATAL",
+          "state": "NOT_APPLICABLE",
+          "last_state_update": null
+        },
+        "NO_REGIONS": {
+          "severity": "RECOMMENDATION",
+          "state": "PRESENT",
+          "last_state_update": "2026-09-30T07:41:49.370+03:00"
+        },
+        "DUPLICATE_CONTENT_ATTRS": {
+          "severity": "POSSIBLE_PROBLEM",
+          "state": "ABSENT",
+          "last_state_update": null
+        },
+        "DNS_ERROR": {
+          "severity": "FATAL",
+          "state": "NOT_APPLICABLE",
+          "last_state_update": null
+        },
+        "NO_METRIKA_COUNTER_CRAWL_ENABLED": {
+          "severity": "POSSIBLE_PROBLEM",
+          "state": "ABSENT",
+          "last_state_update": null
+        },
+        "VIDEOHOST_OFFER_NEED_PAPER": {
+          "severity": "POSSIBLE_PROBLEM",
+          "state": "ABSENT",
+          "last_state_update": null
+        },
+        "MAIN_PAGE_ERROR": {
+          "severity": "FATAL",
+          "state": "NOT_APPLICABLE",
+          "last_state_update": null
+        },
+        "DUPLICATE_PAGES": {
+          "severity": "POSSIBLE_PROBLEM",
+          "state": "ABSENT",
+          "last_state_update": null
+        },
+        "NO_SITEMAP_MODIFICATIONS": {
+          "severity": "POSSIBLE_PROBLEM",
+          "state": "ABSENT",
+          "last_state_update": null
+        }
+      }
+    }
+  },
+  "in_search_count": 9,
+  "in_search_error": null,
+  "in_search_sample": [
+    "https://finraz.ru/",
+    "https://finraz.ru/mortgage",
+    "https://finraz.ru/budget",
+    "https://finraz.ru/salary",
+    "https://finraz.ru/articles/zarplata-80000-na-ruki",
+    "https://finraz.ru/sick",
+    "https://finraz.ru/compound",
+    "https://finraz.ru/vacation",
+    "https://finraz.ru/articles/ndfl-vychet-na-detey.html"
+  ],
+  "calculators": [
+    {
+      "url": "https://finraz.ru/",
+      "in_sample": true
+    },
+    {
+      "url": "https://finraz.ru/salary",
+      "in_sample": true
+    },
+    {
+      "url": "https://finraz.ru/vacation",
+      "in_sample": true
+    },
+    {
+      "url": "https://finraz.ru/sick",
+      "in_sample": true
+    },
+    {
+      "url": "https://finraz.ru/mortgage",
+      "in_sample": true
+    },
+    {
+      "url": "https://finraz.ru/zarplata-za-period",
+      "in_sample": false
+    },
+    {
+      "url": "https://finraz.ru/credit",
+      "in_sample": false
+    }
+  ],
+  "removed_reasons": {
+    "NOT_CANONICAL": 1
+  },
+  "removed_urls": [
+    {
+      "url": "https://finraz.ru/blog/",
+      "reason": "NOT_CANONICAL",
+      "date": "2026-11-22T00:00:00.000+03:00",
+      "target": "https://finraz.ru/articles/"
+    }
+  ],
+  "appeared": [
+    {
+      "url": "https://finraz.ru/articles/zarplata-80000-na-ruki",
+      "date": "2026-11-22T00:00:00.000+03:00"
+    },
+    {
+      "url": "https://finraz.ru/mortgage",
+      "date": "2026-11-22T00:00:00.000+03:00"
+    },
+    {
+      "url": "https://finraz.ru/vacation",
+      "date": "2026-11-22T00:00:00.000+03:00"
+    },
+    {
+      "url": "https://finraz.ru/budget",
+      "date": "2026-11-13T00:00:00.000+03:00"
+    },
+    {
+      "url": "https://finraz.ru/compound",
+      "date": "2026-11-13T00:00:00.000+03:00"
+    },
+    {
+      "url": "https://finraz.ru/salary",
+      "date": "2026-11-13T00:00:00.000+03:00"
+    },
+    {
+      "url": "https://finraz.ru/sick",
+      "date": "2026-11-13T00:00:00.000+03:00"
+    }
+  ],
+  "events_count": 8,
+  "events_error": null,
+  "recrawl_quota": {
+    "daily_quota": 150,
+    "quota_remainder": 144
+  },
+  "recrawl": [
+    {
+      "status": 202,
+      "url": "https://finraz.ru/zarplata-za-period",
+      "task_id": "e0a7bcb0-f53f-11f1-b898-cbfe79d628e1",
+      "quota_remainder": 144
+    },
+    {
+      "status": 202,
+      "url": "https://finraz.ru/credit",
+      "task_id": "e0fdf300-f53f-11f1-b898-cbfe79d628e1",
+      "quota_remainder": 143
+    }
+  ],
+  "metrika": {
+    "counter": "109961609",
+    "totals": {
+      "ok": false,
+      "status": 403,
+      "error": "{\"errors\":[{\"error_type\":\"access_denied\",\"message\":\"Access Denied\"}],\"code\":403,\"message\":\"Access Denied\"}"
+    },
+    "sources": {
+      "ok": false,
+      "status": 403,
+      "error": "{\"errors\":[{\"error_type\":\"access_denied\",\"message\":\"Access Denied\"}],\"code\":403,\"message\":\"Access Denied\"}"
+    },
+    "pages": {
+      "ok": false,
+      "status": 403,
+      "error": "{\"errors\":[{\"error_type\":\"access_denied\",\"message\":\"Access Denied\"}],\"code\":403,\"message\":\"Access Denied\"}"
+    }
+  }
+}
