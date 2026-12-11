@@ -414,8 +414,163 @@ def enqueue_recrawl(ctx: dict, page_url: str) -> dict:
         return {"status": exc.code, "url": page_url, "error": payload}
 
 
+CALC_URLS = [
+    f"{SITE}/",
+    f"{SITE}/salary",
+    f"{SITE}/vacation",
+    f"{SITE}/sick",
+    f"{SITE}/mortgage",
+    f"{SITE}/zarplata-za-period",
+    f"{SITE}/credit",
+]
+
+
+def api_get(url: str, headers: dict) -> dict:
+    try:
+        data = http_json(url, headers)
+        return {"ok": True, "data": data}
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", "replace")[:300]
+        return {"ok": False, "status": exc.code, "error": body}
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)[:200]}
+
+
+def host_url(ctx: dict, path: str) -> str:
+    host = encode_host_id(ctx["host_id"])
+    return f"{API}/user/{ctx['user_id']}/hosts/{host}/{path}"
+
+
+def fetch_samples(ctx: dict, path: str, pages: int = 8) -> dict:
+    samples: list = []
+    count = None
+    error = None
+    for page in range(pages):
+        url = host_url(ctx, f"{path}?offset={page * 100}&limit=100")
+        got = api_get(url, ctx["headers"])
+        if not got.get("ok"):
+            error = got.get("error") or got
+            break
+        data = got["data"]
+        count = data.get("count", count)
+        batch = data.get("samples") or []
+        samples.extend(batch)
+        if not batch or (count is not None and len(samples) >= int(count)):
+            break
+    return {"count": count, "fetched": len(samples), "samples": samples, "error": error}
+
+
+def fetch_metrika(headers: dict) -> dict:
+    counter = "109961609"
+    base = "https://api-metrika.yandex.net/stat/v1/data"
+    common = {"ids": counter, "date1": "2026-09-01", "date2": "2026-12-11", "accuracy": "1", "limit": "20"}
+    totals = api_get(
+        base + "?" + urllib.parse.urlencode({**common, "metrics": "ym:s:visits,ym:s:users,ym:s:pageviews"}),
+        headers,
+    )
+    sources = api_get(
+        base
+        + "?"
+        + urllib.parse.urlencode(
+            {**common, "metrics": "ym:s:visits", "dimensions": "ym:s:lastTrafficSource"}
+        ),
+        headers,
+    )
+    pages = api_get(
+        base
+        + "?"
+        + urllib.parse.urlencode(
+            {**common, "metrics": "ym:s:visits", "dimensions": "ym:s:startURLPath", "sort": "-ym:s:visits"}
+        ),
+        headers,
+    )
+    return {"counter": counter, "totals": totals, "sources": sources, "pages": pages}
+
+
+def fetch_index_report() -> dict:
+    ctx = webmaster_context()
+    out = {
+        "updated": date.today().isoformat(),
+        "error": ctx.get("error"),
+        "user_id": ctx.get("user_id"),
+        "host_id": ctx.get("host_id"),
+    }
+    if ctx.get("error"):
+        save_json(RAW / "indexing-live.json", out)
+        return out
+    summary = api_get(host_url(ctx, "summary"), ctx["headers"])
+    diagnostics = api_get(host_url(ctx, "diagnostics"), ctx["headers"])
+    in_search = fetch_samples(ctx, "search-urls/in-search/samples", pages=3)
+    events = fetch_samples(ctx, "search-urls/events/samples", pages=10)
+    removed: dict[str, int] = {}
+    removed_urls = []
+    appeared = []
+    for row in events.get("samples") or []:
+        event = row.get("event")
+        url = row.get("url") or ""
+        if event == "REMOVED_FROM_SEARCH":
+            reason = row.get("excluded_url_status") or "UNKNOWN"
+            removed[reason] = removed.get(reason, 0) + 1
+            if len(removed_urls) < 40:
+                removed_urls.append(
+                    {
+                        "url": url,
+                        "reason": reason,
+                        "date": row.get("event_date"),
+                        "target": row.get("target_url"),
+                    }
+                )
+        elif event == "APPEARED_IN_SEARCH" and len(appeared) < 20:
+            appeared.append({"url": url, "date": row.get("event_date")})
+    in_urls = {row.get("url") for row in (in_search.get("samples") or [])}
+    calcs = []
+    for page in CALC_URLS:
+        calcs.append({"url": page, "in_sample": page in in_urls or (page + "/") in in_urls})
+    quota = None
+    recrawl = []
+    try:
+        quota = recrawl_quota(ctx)
+    except Exception as exc:
+        quota = {"error": str(exc)[:200]}
+    fetched = int(in_search.get("fetched") or 0)
+    total = in_search.get("count")
+    sample_complete = total is not None and fetched >= int(total) and not in_search.get("error")
+    if in_search.get("error"):
+        missing = list(CALC_URLS)
+    elif sample_complete:
+        missing = [row["url"] for row in calcs if not row["in_sample"]]
+    else:
+        missing = []
+    for page in missing:
+        recrawl.append(enqueue_recrawl(ctx, page))
+    out.update(
+        {
+            "summary": summary,
+            "diagnostics": diagnostics,
+            "in_search_count": in_search.get("count"),
+            "in_search_error": in_search.get("error"),
+            "in_search_sample": [row.get("url") for row in (in_search.get("samples") or [])[:30]],
+            "calculators": calcs,
+            "removed_reasons": removed,
+            "removed_urls": removed_urls,
+            "appeared": appeared,
+            "events_count": events.get("count"),
+            "events_error": events.get("error"),
+            "recrawl_quota": quota,
+            "recrawl": recrawl,
+            "metrika": fetch_metrika(ctx["headers"]),
+        }
+    )
+    save_json(RAW / "indexing-live.json", out)
+    return out
+
+
 def pull_all(seed_phrases: list[str] | None = None) -> dict:
     wm = fetch_webmaster_popular()
+    try:
+        fetch_index_report()
+    except Exception as exc:
+        save_json(RAW / "indexing-live.json", {"updated": date.today().isoformat(), "error": str(exc)[:300]})
     seeds = seed_phrases or [
         "калькулятор зарплаты на руки",
         "калькулятор отпускных",

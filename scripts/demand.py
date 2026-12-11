@@ -476,7 +476,8 @@ def collect(smap: dict | None = None, live: bool = True) -> dict:
         c["status"] = "retired"
         retired.append(c.get("id"))
 
-    cap = int((load_json(ROOT / "seo-agent" / "config.json", {}) or {}).get("demandAddPlannedCap") or 2)
+    raw_cap = (load_json(ROOT / "seo-agent" / "config.json", {}) or {}).get("demandAddPlannedCap")
+    cap = 2 if raw_cap is None else int(raw_cap)
     added = []
     existing_pages = {c.get("page") for c in clusters}
     existing_ids = {c.get("id") for c in clusters}
