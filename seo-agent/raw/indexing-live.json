@@ -269,20 +269,20 @@
   "events_error": null,
   "recrawl_quota": {
     "daily_quota": 150,
-    "quota_remainder": 144
+    "quota_remainder": 139
   },
   "recrawl": [
     {
       "status": 202,
       "url": "https://finraz.ru/zarplata-za-period",
-      "task_id": "e0a7bcb0-f53f-11f1-b898-cbfe79d628e1",
-      "quota_remainder": 144
+      "task_id": "0e06f660-f542-11f1-bd4b-cfa7d867e60a",
+      "quota_remainder": 139
     },
     {
       "status": 202,
       "url": "https://finraz.ru/credit",
-      "task_id": "e0fdf300-f53f-11f1-b898-cbfe79d628e1",
-      "quota_remainder": 143
+      "task_id": "0e8f1221-f542-11f1-bd4b-cfa7d867e60a",
+      "quota_remainder": 138
     }
   ],
   "metrika": {
