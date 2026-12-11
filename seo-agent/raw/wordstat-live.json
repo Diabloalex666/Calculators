@@ -1,108 +1,73 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "connected": true,
   "source": "wordstat-api",
   "queries": [
     {
       "query": "ипотечный калькулятор",
-      "freq": 293630,
+      "freq": 296628,
       "source": "wordstat-api"
     },
     {
       "query": "калькулятор отпускных",
-      "freq": 135247,
+      "freq": 157009,
       "source": "wordstat-api"
     },
     {
       "query": "калькулятор сложного процента",
-      "freq": 40455,
+      "freq": 40975,
       "source": "wordstat-api"
     },
     {
       "query": "калькулятор больничного",
-      "freq": 99490,
+      "freq": 97233,
       "source": "wordstat-api"
     },
     {
       "query": "калькулятор зарплаты на руки",
-      "freq": 561,
+      "freq": 583,
       "source": "wordstat-api"
     },
     {
       "query": "вычет на детей ндфл",
-      "freq": 43514,
+      "freq": 43406,
       "source": "wordstat-api"
     },
     {
       "query": "когда ндфл 15 процентов",
-      "freq": 719,
+      "freq": 746,
       "source": "wordstat-api"
     },
     {
       "query": "как посчитать аванс от оклада",
-      "freq": 101,
+      "freq": 98,
       "source": "wordstat-api"
     },
     {
       "query": "калькулятор налогового вычета",
-      "freq": 10766,
+      "freq": 11713,
       "source": "wordstat-api"
     },
     {
       "query": "калькулятор налоговой нагрузки",
-      "freq": 1169,
+      "freq": 1137,
       "source": "wordstat-api"
     },
     {
       "query": "калькулятор зарплаты за период",
-      "freq": 16,
+      "freq": 20,
       "source": "wordstat-api"
     },
     {
       "query": "100000 на руки какой оклад",
-      "freq": 26,
+      "freq": 20,
       "source": "wordstat-api"
     },
     {
       "query": "80000 на руки сколько до ндфл",
       "freq": 8,
       "source": "wordstat-api"
-    },
-    {
-      "query": "120000 до ндфл сколько на руки",
-      "freq": 1,
-      "source": "wordstat-api"
-    },
-    {
-      "query": "зарплата 200000 ндфл 15",
-      "freq": 5,
-      "source": "wordstat-api"
-    },
-    {
-      "query": "когда ндфл 15 процентов 2026",
-      "freq": 126,
-      "source": "wordstat-api"
-    },
-    {
-      "query": "вычет на детей ндфл сколько",
-      "freq": 647,
-      "source": "wordstat-api"
-    },
-    {
-      "query": "калькулятор отпускных онлайн",
-      "freq": 40937,
-      "source": "wordstat-api"
-    },
-    {
-      "query": "отпускные за 14 дней",
-      "freq": 13794,
-      "source": "wordstat-api"
-    },
-    {
-      "query": "отпускные при зарплате 50000",
-      "freq": 83,
-      "source": "wordstat-api"
     }
   ],
-  "error": null
+  "error": "пустой ответ"
 }

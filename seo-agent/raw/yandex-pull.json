@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "webmaster": {
     "connected": true,
     "error": null,
@@ -7,7 +7,7 @@
   },
   "wordstat": {
     "connected": true,
-    "error": null,
-    "n": 20
+    "error": "пустой ответ",
+    "n": 13
   }
 }
