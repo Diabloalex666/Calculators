@@ -139,6 +139,14 @@
     document.body.appendChild(bar);
   }
 
+  document.addEventListener("finpulse-calc", (event) => {
+    const metrikaId = String(config.yandexMetrikaId || "").replace(/[^\d]/g, "");
+    const formId = (event.detail && event.detail.form) || "calculator";
+    if (metrikaId && typeof window.ym === "function") {
+      window.ym(metrikaId, "reachGoal", "calculator_result", { form: formId });
+    }
+  });
+
   initTracking();
   if (!localStorage.getItem(NOTICE_KEY)) {
     showCookieBanner();

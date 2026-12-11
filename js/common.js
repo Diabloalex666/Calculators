@@ -73,17 +73,20 @@ function bindCalculator(formId, handler) {
     el.classList.add("ym-disable-keys", "ym-hide-content");
   });
 
-  const run = () => {
+  const run = (fromUser) => {
     form.querySelectorAll("input").forEach(capControl);
     handler(form);
+    if (!fromUser || form.dataset.goalSent === "1") return;
+    form.dataset.goalSent = "1";
+    document.dispatchEvent(new CustomEvent("finpulse-calc", { detail: { form: formId } }));
   };
-  form.addEventListener("input", run);
-  form.addEventListener("change", run);
+  form.addEventListener("input", () => run(true));
+  form.addEventListener("change", () => run(true));
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    run();
+    run(true);
   });
-  run();
+  run(false);
 }
 
 function escapeHtml(value) {
